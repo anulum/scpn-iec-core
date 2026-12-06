@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+Commercial license available
+© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
+© Code 2020–2026 Miroslav Šotek. All rights reserved.
+ORCID: 0009-0009-3560-0851
+Contact: www.anulum.li | protoscience@anulum.li
+SCPN-IEC-CORE — README illustration metadata
+-->
+<x:xmpmeta xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:x="adobe:ns:meta/">
+  <rdf:RDF>
+    <rdf:Description rdf:about="">
+      <dc:title>
+        <rdf:Alt>
+          <rdf:li xml:lang="x-default">SCPN-IEC-CORE — technical illustration</rdf:li>
+        </rdf:Alt>
+      </dc:title>
+      <dc:description>
+        <rdf:Alt>
+          <rdf:li xml:lang="x-default">Particle trajectories cross a translucent electrostatic potential well.</rdf:li>
+        </rdf:Alt>
+      </dc:description>
+      <dc:subject>
+        <rdf:Bag>
+          <rdf:li>SCPN-IEC-CORE</rdf:li>
+          <rdf:li>SCPN Reactor Systems</rdf:li>
+          <rdf:li>fusion device</rdf:li>
+          <rdf:li>AI-generated scientific illustration</rdf:li>
+        </rdf:Bag>
+      </dc:subject>
+      <dc:identifier>urn:sha256:7b3cce1fa88166ce4668ef32dc59c3b62b06edf3f78322493efc0dec21f8b295</dc:identifier>
+      <dc:source>Original illustration urn:sha256:0f4e3a93187a16625a56d6d645cf014aeb640c3832283737b775b62d1194b33f. Official white emblem urn:sha256:eb41d4bdf105d2deca838c3acb482d6966015824fe8d448a7da0b5f27c5fa596.</dc:source>
+      <dc:type>Illustration</dc:type>
+      <dc:format>image/png</dc:format>
+    </rdf:Description>
+  </rdf:RDF>
+</x:xmpmeta>

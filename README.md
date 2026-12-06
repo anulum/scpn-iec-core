@@ -10,7 +10,7 @@ SCPN IEC Core — README
 
 <div align="center">
   <img src="docs/assets/repo_header.png"
-       alt="SCPN IEC Core — A Well Deep Enough To Fuse">
+       alt="Particle trajectories cross a translucent electrostatic potential well.">
 </div>
 
 # SCPN IEC Core
@@ -23,6 +23,7 @@ SCPN IEC Core — README
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-blue.svg)](LICENSE)
 [![Commercial license available](https://img.shields.io/badge/Commercial_license-available-success.svg)](mailto:protoscience@anulum.li?subject=SCPN%20IEC%20Core%20Commercial%20License)
 [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/anulum)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-anulum-ffdd00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/anulum)
 
 Governed device-family repository for inertial electrostatic confinement
 (IEC) fusion systems within the SCPN Reactor Systems Research Group. This
@@ -109,6 +110,68 @@ artefact, and no parameter set describes or validates any real machine. Grid-geo
 claims. No capability has reached any
 evidence-maturity state beyond `computational_prototype`.
 
+## Installation
+
+The package needs Python 3.12 or later and has no runtime dependencies. It is
+installed from this repository; it is not on PyPI yet.
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install "scpn-iec-core @ git+https://github.com/anulum/scpn-iec-core.git@v0.1.0"
+```
+
+For an environment whose every download is checked against a hash, install
+from a checkout of the release tag. The build back-end comes from its own
+hash-locked set first, and the package is then built without build
+isolation, so pip fetches nothing unhashed:
+
+```bash
+git clone --branch v0.1.0 https://github.com/anulum/scpn-iec-core.git
+cd scpn-iec-core
+python -m pip install --require-hashes -r requirements-build.txt
+python -m pip install --no-build-isolation --no-deps .
+```
+
+## Quick start
+
+Validate a synthetic gridded configuration and evaluate the level-0
+estimate of how many passes an ion may make through a cathode grid of the
+configured 95 % transparency. The parameter set describes no real machine;
+the registry pin is the one this repository binds to.
+
+```python
+from scpn_iec_core import configuration_from_record
+from scpn_iec_core.physics import maximum_ion_passes
+
+record = {
+    "identifier": "gridded_iec",
+    "confinement": {
+        "kind": "gridded",
+        "cathode_grid_transparency": 0.95,
+        "polyhedral_coil_count": 0,
+    },
+    "drive": {"well_voltage_kv": 80.0},
+    "registry": {
+        "version": "1.0.0",
+        "digest_sha256": "786d9542ce76c56dd7748fa948b17efed6c073525e527ce90e6d5e29a2d00090",
+    },
+}
+configuration = configuration_from_record(record)
+print(configuration.digest_sha256())
+print(f"{maximum_ion_passes(0.95):.0f} passes through a 95 % transparent grid")
+```
+
+It prints the configuration digest and the pass estimate:
+
+```text
+c3b2a88a7114b0b25dbdac3cf0ce3280aa16a910d65f13f36f9fa277d95ffe32
+10 passes through a 95 % transparent grid
+```
+
+`tests/test_readme_quick_start.py` runs this example and compares its output
+with the text above.
+
 ## Architecture
 
 The five-surface boundary and the position of this repository in the SCPN
@@ -146,8 +209,24 @@ REUSE 3.x (`REUSE.toml`).
 
 ## Citation
 
-Citation metadata is provided in [`CITATION.cff`](CITATION.cff). No release,
-version, or DOI exists yet; cite the repository state you inspected.
+Citation metadata is provided in [`CITATION.cff`](CITATION.cff). Version 0.1.0
+is the first release; its archive DOI is added here once Zenodo has issued it.
+
+<p align="center">
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/protoscience_logo.png" height="44" alt="PROTOSCIENCE">
+  </a>
+  <br><br>
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/anulum_logo.png" height="70" alt="ANULUM">
+  </a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/fortis_studio_logo.jpg" height="70" alt="Fortis Studio">
+  </a>
+  <br>
+  <em>Developed by <a href="https://www.anulum.li">ANULUM</a> / Fortis Studio under PROTOSCIENCE</em>
+</p>
 
 ## Text and data mining reservation
 

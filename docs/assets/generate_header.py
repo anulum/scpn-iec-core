@@ -6,23 +6,23 @@
 # Contact: www.anulum.li | protoscience@anulum.li
 # SCPN IEC Core — repository header artwork generator
 
-"""Generate the three README header images (1280x640) for this repository.
+"""Generate the two alternative header images (1280x640) for this repository.
 
-Every image is original generated artwork derived from this repository's
-own domain surface — the electrostatic potential well with converging
-ions, the gridded-versus-polywell class split drawn at the repository's
-own minimum coil count, and the declared well-voltage floor. The
-right-hand text panel states only facts backed by the repository
+Both images are original generated artwork derived from this repository's
+own domain surface — the gridded-versus-polywell class split drawn at the
+repository's own minimum coil count and the declared well-voltage floor.
+The right-hand text panel states only facts backed by the repository
 itself.
 
 Outputs (written next to this script):
 
-- ``repo_header.png`` — the potential well with inbound ions and the
-  converged core (used by ``README.md``).
 - ``repo_header_class_split.png`` — the physical grid cathode beside
   the polywell virtual cathode.
 - ``repo_header_voltage_range.png`` — well depth against voltage with
   the declared operating floor.
+
+The README header image ``repo_header.png`` is supplied artwork, described
+by ``repo_header.xmp``; this script does not write it.
 
 Generation-time tooling only: requires ``numpy`` and ``matplotlib``,
 which are deliberately not part of the pinned development lock. Run as
@@ -199,112 +199,6 @@ def _core_glow(
         cmap=_glow_cmap(),
         alpha=0.92,
     )
-
-
-def generate_potential_well() -> None:
-    """Generate ``repo_header.png``: the electrostatic potential well."""
-    plt = _pyplot()
-    fig = plt.figure(figsize=(WIDTH_IN, HEIGHT_IN), dpi=DPI, facecolor=BG)
-    ax = _art_axes(fig)
-    ax.set_xlim(0, 10)
-    ax.set_ylim(0, 10)
-
-    radius = np.linspace(-1.0, 1.0, 400)
-    well = 7.6 - 5.6 * np.exp(-((radius / 0.30) ** 2))
-    profile_x = 5.0 + 3.9 * radius
-    ax.plot(profile_x, well, color=CYAN, lw=2.6, alpha=0.95)
-    ax.fill_between(profile_x, well, 7.6, color=CYAN, alpha=0.06)
-
-    ax.plot(
-        [1.0, 9.0],
-        [7.6, 7.6],
-        color=STEEL,
-        lw=1.0,
-        alpha=0.6,
-        ls=(0, (4, 3)),
-    )
-    ax.text(
-        1.1,
-        7.85,
-        "grid / wall potential",
-        color="#667799",
-        fontsize=8,
-        fontfamily="monospace",
-        alpha=0.9,
-    )
-    ax.text(
-        5.0,
-        1.45,
-        "radius",
-        color="#8899bb",
-        fontsize=9,
-        fontfamily="monospace",
-        ha="center",
-    )
-    ax.text(
-        1.28,
-        8.9,
-        "electrostatic potential",
-        color="#8899bb",
-        fontsize=9.5,
-        fontfamily="monospace",
-    )
-
-    for start_x, direction in ((1.9, +1), (8.1, -1)):
-        for offset in (0.0, 0.55, -0.55):
-            ax.annotate(
-                "",
-                xy=(start_x + direction * 1.35, 6.6 + offset * 0.28),
-                xytext=(start_x, 7.15 + offset * 0.28),
-                arrowprops={
-                    "arrowstyle": "-|>",
-                    "color": MAGENTA,
-                    "lw": 1.3,
-                    "alpha": 0.85,
-                    "mutation_scale": 9,
-                },
-            )
-    ax.text(
-        2.35,
-        6.35,
-        "ions accelerate inward",
-        color=MAGENTA,
-        fontsize=8,
-        fontfamily="monospace",
-        alpha=0.95,
-    )
-
-    _core_glow(ax, 5.0, 2.35, 0.55, 1.7)
-    theta = np.linspace(0.0, 2.0 * np.pi, 200)
-    ax.plot(
-        5.0 + 0.42 * np.cos(theta),
-        2.35 + 0.42 * np.sin(theta),
-        color=CYAN,
-        lw=1.6,
-        alpha=0.95,
-    )
-    ax.text(
-        5.0,
-        3.35,
-        "converged core",
-        color="#99bbdd",
-        fontsize=8,
-        fontfamily="monospace",
-        ha="center",
-        alpha=0.95,
-    )
-
-    ax.text(
-        5.0,
-        0.75,
-        "the field does the confining · no closed magnetic surface required",
-        color="#445566",
-        fontsize=8,
-        fontfamily="monospace",
-        ha="center",
-    )
-    _text_panel(fig, "A Well Deep Enough To Fuse")
-    _save(fig, plt, "repo_header.png")
 
 
 def generate_class_split() -> None:
@@ -561,6 +455,5 @@ def generate_voltage_range() -> None:
 
 
 if __name__ == "__main__":
-    generate_potential_well()
     generate_class_split()
     generate_voltage_range()
