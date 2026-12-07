@@ -17,7 +17,7 @@ cathode grid geometry evaluated in IEEE-754 binary64 on the Python floor
 (lengths in metres, angles in radians, the well voltage in kilovolts):
 
 | Module | Kernels | Operations |
-|---|---|---|
+| --- | --- | --- |
 | `physics/grid_geometry.py` | bridge half-angle `atan(t / D)`, globe aperture count `2 n_long (n_lat + 1)`, symmetric aperture angle `360 / (2 n)`, the four symmetric grids | integer arithmetic, `/`, **`atan`** |
 | `physics/transparency.py` | sphere area `4 pi R^2`, geometric transparency, circular aperture radius `R sin(theta - alpha)`, spherical-cap area `2 pi R^2 (1 - cos(asin(r / R)))`, circular and normalised circular transparency | `* / -`, `math.fsum`, **`sin`, `asin`, `cos`** |
 | `physics/ion_transit.py` | maximum ion passes `eta / ((1 - eta)(1 + eta))` | `* / - +` |
@@ -53,14 +53,14 @@ performance measurement. Parameters: 20000 closed-form points and
 ### `closed_forms` (bridge half-angle, circular aperture radius, spherical-cap area and maximum ion passes per point)
 
 | Backend | P50 µs/point | P95 µs/point | P99 µs/point | mean µs/point | throughput points/s | status |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | `python_floor` (public API) | 1.408 | 1.508 | 1.599 | 1.279 | 710427 | measured |
 | `rust_native` | — | — | — | — | — | unavailable: no native crate |
 
 ### `level0_record` (composed record with canonical bytes per point)
 
 | Backend | P50 µs/record | P95 µs/record | P99 µs/record | mean µs/record | throughput records/s | status |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | `python_floor` (public API) | 212.757 | 284.192 | 287.372 | 211.238 | 4700 | measured |
 | `rust_native` | — | — | — | — | — | unavailable: no native crate |
 

@@ -14,12 +14,29 @@ SCPN IEC Core — CHANGELOG
 
 ### Added
 
+- Supply-chain and CI hardening: every workflow job starts with the pinned
+  egress-hardening step; the security audit scans every requirements lock
+  with osv-scanner and runs the repository's own Semgrep rules
+  (`.semgrep.yml`) in a digest-pinned container without network; pull
+  requests get a dependency review. `tests/test_ci_hardening.py` keeps the
+  arrangement in place.
+- Lint hooks for YAML (yamllint), Markdown (markdownlint-cli2) and TOML
+  (taplo), and a conventional-commit form check at commit-msg beside the
+  trailer check.
 - The Zenodo archive of release 0.1.0 in the README and the citation file:
   a DOI badge for the concept DOI `10.5281/zenodo.24910248`, a citation paragraph naming
   the concept and version DOIs, and both DOIs in `CITATION.cff` (`doi` holds
   the concept DOI, as in the group's other cores).
 - The OpenSSF Scorecard badge, now that the Scorecard workflow publishes its
   result.
+
+### Changed
+
+- Markdown and TOML files follow the new linters: table separator rows carry
+  spaces; e-mail addresses are autolinked; the NOTICE title is a heading;
+  repeated `Added` and `Changed` lists within a release section are one list (no
+  entry changed); TOML comments are aligned (`pyproject.toml`; the data are
+  unchanged).
 
 ## [0.1.0] - 2026-12-06
 
@@ -58,53 +75,6 @@ SCPN IEC Core — CHANGELOG
   (`requirements-build.txt`), installed alone into a clean environment and
   exercised from outside the checkout by `tools/installed_package_check.py`.
 
-### Changed
-
-- The README opens with the group's illustrated header image, described by
-  `docs/assets/repo_header.xmp`, carries the Buy Me a Coffee badge beside
-  GitHub Sponsors and closes with the PROTOSCIENCE, ANULUM and Fortis Studio
-  logos. The owner's brand marks are in `docs/assets/brand/` under
-  `LicenseRef-Owner-Supplied-Emblem`, each pinned by SHA-256 in
-  `tests/test_brand_marks.py`. `docs/assets/generate_header.py` no longer
-  writes `repo_header.png`.
-- The development and audit tools move to ruff 0.17.6, mypy 2.4.1, pytest
-  9.2.0, coverage 7.18.0, hypothesis 6.170.29, PyYAML 6.0.4, types-PyYAML
-  6.0.12.20261206, reuse 6.3.0 and cyclonedx-bom 9.0.2, with every lock
-  regenerated; the code-scanning, Scorecard and Go set-up actions and the
-  reuse and typos hooks move to their newest releases, and the Scorecard
-  workflow publishes its result.
-- The ion-transit documentation and the bounded claims no longer attribute
-  to the grid-geometry paper a statement it does not print (that an ion
-  makes only a few passes before charge exchange); charge exchange is now
-  cited from the thesis that describes it, without a pass count. The test
-  fixtures name the page of every printed anchor. No value changes.
-
-- `scpn_iec_core.observability` is now a package with one module per
-  responsibility — vocabulary, catalogue binding, frames, clocks, signals and
-  channels, plan composition, record parsing — behind the unchanged public
-  import path. The 34 public names, canonical plan bytes and refusal
-  behaviour are unchanged.
-
-- The documentation gate reads only files git would publish, so a
-  git-ignored private tree is never link-checked (it failed the gate locally
-  while passing in CI, where that tree is absent). Hooks without their own
-  stage list run before a commit and before a push only; commit-msg runs the
-  trailer guard alone.
-- Local and hosted gates check the same cohorts: `make typecheck` now checks
-  `src/` as CI does, `make test` measures `src/` as CI does, `conftest.py`
-  joins the typed cohort everywhere, and `make validate` runs the workflow
-  audit. A parity test binds the make targets and the preflight plan to the
-  hosted workflows, and an enrollment test maps every tracked file to exactly
-  one gated surface.
-
-- Install every CI dependency from hash-locked requirement sets with
-  `--require-hashes`: the development toolchain, the audit and inventory
-  tools. `make lock` regenerates the sets; the package itself installs with
-  `--no-deps`. Toolchain, action and interpreter pins move to their newest
-  releases.
-
-### Added
-
 - Diagnostic-plan depth: per-channel signal inventories, frame
   transformations with a fixed kind-admissibility table and connectivity
   rule, and a clock topology partitioning the physical clocks into rooted
@@ -113,15 +83,6 @@ SCPN IEC Core — CHANGELOG
   fixture is regenerated from the public surface and re-pinned. All new
   members are declarations: no observation, phase, mapping, or control
   authority is created.
-
-### Fixed
-
-- Added the nullable `timing_uncertainty_s` channel member (always `null`;
-  no event-relative candidate is applicable) so the diagnostic-plan
-  channel shape matches the portfolio-uniform envelope 1.1.0 contract;
-  fixture regenerated and re-pinned.
-
-### Added
 
 - Local gate parity with the wider ecosystem: the pre-commit chain now
   also runs REUSE licensing compliance and a typographical checker
@@ -202,6 +163,49 @@ SCPN IEC Core — CHANGELOG
 
 ### Changed
 
+- The README opens with the group's illustrated header image, described by
+  `docs/assets/repo_header.xmp`, carries the Buy Me a Coffee badge beside
+  GitHub Sponsors and closes with the PROTOSCIENCE, ANULUM and Fortis Studio
+  logos. The owner's brand marks are in `docs/assets/brand/` under
+  `LicenseRef-Owner-Supplied-Emblem`, each pinned by SHA-256 in
+  `tests/test_brand_marks.py`. `docs/assets/generate_header.py` no longer
+  writes `repo_header.png`.
+- The development and audit tools move to ruff 0.17.6, mypy 2.4.1, pytest
+  9.2.0, coverage 7.18.0, hypothesis 6.170.29, PyYAML 6.0.4, types-PyYAML
+  6.0.12.20261206, reuse 6.3.0 and cyclonedx-bom 9.0.2, with every lock
+  regenerated; the code-scanning, Scorecard and Go set-up actions and the
+  reuse and typos hooks move to their newest releases, and the Scorecard
+  workflow publishes its result.
+- The ion-transit documentation and the bounded claims no longer attribute
+  to the grid-geometry paper a statement it does not print (that an ion
+  makes only a few passes before charge exchange); charge exchange is now
+  cited from the thesis that describes it, without a pass count. The test
+  fixtures name the page of every printed anchor. No value changes.
+
+- `scpn_iec_core.observability` is now a package with one module per
+  responsibility — vocabulary, catalogue binding, frames, clocks, signals and
+  channels, plan composition, record parsing — behind the unchanged public
+  import path. The 34 public names, canonical plan bytes and refusal
+  behaviour are unchanged.
+
+- The documentation gate reads only files git would publish, so a
+  git-ignored private tree is never link-checked (it failed the gate locally
+  while passing in CI, where that tree is absent). Hooks without their own
+  stage list run before a commit and before a push only; commit-msg runs the
+  trailer guard alone.
+- Local and hosted gates check the same cohorts: `make typecheck` now checks
+  `src/` as CI does, `make test` measures `src/` as CI does, `conftest.py`
+  joins the typed cohort everywhere, and `make validate` runs the workflow
+  audit. A parity test binds the make targets and the preflight plan to the
+  hosted workflows, and an enrollment test maps every tracked file to exactly
+  one gated surface.
+
+- Install every CI dependency from hash-locked requirement sets with
+  `--require-hashes`: the development toolchain, the audit and inventory
+  tools. `make lock` regenerates the sets; the package itself installs with
+  `--no-deps`. Toolchain, action and interpreter pins move to their newest
+  releases.
+
 - Studio portfolio descriptor schema ratified at version 1.1.0 after
   downstream review, before any consumer adoption (1.0.0 superseded
   unconsumed): canonical JSON Schema published in-repository with a strict
@@ -210,3 +214,10 @@ SCPN IEC Core — CHANGELOG
   capability item shape, and a machine-protection object (independent
   final-veto owner with availability `not_assessed`) replacing the former
   boolean flag.
+
+### Fixed
+
+- Added the nullable `timing_uncertainty_s` channel member (always `null`;
+  no event-relative candidate is applicable) so the diagnostic-plan
+  channel shape matches the portfolio-uniform envelope 1.1.0 contract;
+  fixture regenerated and re-pinned.
