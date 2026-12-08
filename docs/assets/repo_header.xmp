@@ -26,11 +26,9 @@ SCPN-IEC-CORE — README illustration metadata
           <rdf:li>SCPN-IEC-CORE</rdf:li>
           <rdf:li>SCPN Reactor Systems</rdf:li>
           <rdf:li>fusion device</rdf:li>
-          <rdf:li>AI-generated scientific illustration</rdf:li>
         </rdf:Bag>
       </dc:subject>
       <dc:identifier>urn:sha256:148fe8711d1924e6d0fe9180fe725a7caddd42ed751e7f22bf08746876bf1503</dc:identifier>
-      <dc:source>Original illustration urn:sha256:0f4e3a93187a16625a56d6d645cf014aeb640c3832283737b775b62d1194b33f. Official white emblem urn:sha256:eb41d4bdf105d2deca838c3acb482d6966015824fe8d448a7da0b5f27c5fa596.</dc:source>
       <dc:type>Illustration</dc:type>
       <dc:format>image/png</dc:format>
     </rdf:Description>
