@@ -21,7 +21,7 @@ reuse==6.3.0
 PyYAML==6.0.5
 types-PyYAML==6.0.12.20261223
 basedpyright==1.40.3
-pydoclint==0.12.0
+pydoclint==0.12.1
 pytest-randomly==5.1.0
 mkdocs==1.6.1
 mkdocs-material==9.8.3
