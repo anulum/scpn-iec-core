@@ -42,18 +42,15 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Final
 
-ROOT: Final = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-
-from scpn_iec_core.configuration import (  # noqa: E402
+from scpn_iec_core.configuration import (
     DeviceConfiguration,
     RegistryBinding,
 )
-from scpn_iec_core.parameters import (  # noqa: E402
+from scpn_iec_core.parameters import (
     ConfinementStructure,
     ElectrostaticDrive,
 )
-from scpn_iec_core.physics import (  # noqa: E402
+from scpn_iec_core.physics import (
     CathodeGridDeclaration,
     bridge_half_angle_rad,
     circular_aperture_radius_m,
@@ -63,6 +60,8 @@ from scpn_iec_core.physics import (  # noqa: E402
     spherical_cap_area_m2,
     symmetric_grid,
 )
+
+ROOT: Final = Path(__file__).resolve().parents[1]
 
 SCHEMA: Final = "scpn-iec-core.level0-physics-benchmark.v1"
 NATIVE_STATUS: Final = (
@@ -274,7 +273,7 @@ def provenance() -> dict[str, Any]:
     if git is not None:
         with contextlib.suppress(OSError):
             # A fixed argument vector with the resolved executable; no shell.
-            commit = subprocess.run(  # noqa: S603
+            commit = subprocess.run(
                 [git, "rev-parse", "HEAD"],
                 cwd=ROOT,
                 capture_output=True,

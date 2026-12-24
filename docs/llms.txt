@@ -1,0 +1,18 @@
+# SCPN IEC Core
+
+> Governed device-family repository for the gridded IEC and Polywell configurations within the SCPN Reactor Systems Research Group. Evidence maturity computational_prototype with three implemented capabilities: a validated device configuration model with documented consistency estimates, diagnostic and clock semantics aligned with the SCPN Phase Orchestrator observability catalogue, and level-0 device physics of a declared spherical cathode grid (its geometry, aperture count, transparency and the geometric bound on ion recirculation). All parameter sets are synthetic; no real machine is described, and the claim inventory is empty.
+
+The rightsholder reserves text and data mining, including training and evaluation of machine learning models, under Article 4(3) of Directive (EU) 2019/790.
+
+## Documentation
+
+- [Overview](index.md): scope and current status
+- [Architecture](ARCHITECTURE.md)
+- [CONTROL adapter specification](CONTROL_ADAPTER_SPECIFICATION.md)
+- [Threat model](THREAT_MODEL.md)
+- [Benchmarks and computation contract](benchmarks.md)
+- [ADR 0001 — Repository boundary and ownership](adr/0001-repository-boundary.md)
+- [ADR 0002 — Device configuration model and evidence-maturity semantics](adr/0002-device-configuration-model.md)
+- [ADR 0003 — Diagnostic and clock semantics aligned with the SPO catalogue](adr/0003-diagnostic-clock-semantics.md)
+- [ADR 0004 — Signal inventories, frame transformations, and clock topology](adr/0004-signal-frame-clock-depth.md)
+- [ADR 0005 — Level-0 device physics as spherical cathode grid geometry](adr/0005-level0-device-physics.md)

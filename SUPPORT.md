@@ -25,6 +25,12 @@ SCPN IEC Core — SUPPORT
   that is the most useful thing anyone outside can contribute.
 - **Direct contact.** <protoscience@anulum.li>
 
+## Supported Python versions
+
+The package follows [SPEC 0](https://scientific-python.org/specs/spec-0000/): a
+release supports every CPython version that came out in the three years before
+it. These are now 3.13, 3.14 and 3.15, and the tests run on each of them.
+
 ## Security
 
 Do not report security issues in public. Use
